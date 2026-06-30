@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RaktSetu — Blood Intelligence Portal</title>
+<meta name="description" content="RaktSetu is a blood bank intelligence portal prototype for real-time inventory tracking, hospital coordination, and emergency blood SOS requests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== PAGE: LOGIN ===================== -->
+<div class="page active login-bg bg-pink" id="page-login" style="max-width:none; padding:0;">
+  <div class="login-container-wrap">
+    <div class="login-wrapper">
+      <div class="login-left">
+        <div class="brand-showcase">
+          <div class="logo-area">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon-login"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path><path d="M12 5.5v5"></path><path d="M9.5 8h5"></path></svg>
+            <h1 class="brand-title-login">RaktSetu</h1>
+          </div>
+          <p class="brand-tagline-login">India's first Verified Donor-Matching Network for Blood Emergencies</p>
+          <div class="mascot-placeholder">
+            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 10C100 10 30 90 30 140C30 178.66 61.3401 210 100 210C138.66 210 170 178.66 170 140C170 90 100 10 100 10Z" fill="#DC2626"/>
+              <ellipse cx="75" cy="130" rx="15" ry="20" fill="white"/>
+              <ellipse cx="125" cy="130" rx="15" ry="20" fill="white"/>
+              <circle cx="75" cy="130" r="8" fill="#15171F"/>
+              <circle cx="125" cy="130" r="8" fill="#15171F"/>
+              <path d="M85 160C85 160 95 170 115 160" stroke="#15171F" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="login-card">
+          <h2 class="welcome-text">Welcome Back!</h2>
+          <p class="subtitle">Please log in to your account.</p>
+
+          <div class="role-selector" id="roleTabs">
+            <button class="role-btn active" data-role="user">Donor</button>
+            <button class="role-btn" data-role="hospital">Hospital</button>
+            <button class="role-btn" data-role="admin">Admin</button>
+          </div>
+
+          <form id="loginForm" class="login-form">
+            <div class="input-group">
+              <label for="identifier">Mobile Number or Email</label>
+              <input type="text" id="identifier" name="identifier" placeholder="Enter your registered mobile or email" required>
+            </div>
+            <div class="input-group">
+              <label for="password">Password</label>
+              <div style="position:relative; display:flex; align-items:center;">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required style="width:100%; padding-right:40px;">
+                <button type="button" id="togglePassword" style="position:absolute; right:12px; background:none; border:none; cursor:pointer; color:var(--text-3); padding:0; display:flex; transition: color 0.2s;">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="eyeIcon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-options">
+              <label class="remember-me"><input type="checkbox" id="remember"><span>Remember me</span></label>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-submit" id="btn-submit">Login to Dashboard</button>
+            <div style="text-align: center; margin-top: 15px;" id="createAccountWrap">
+              <a href="#" id="linkToRegister" style="font-size: 14px; font-weight: 600; color: var(--red); text-decoration: none;">Don't have an account? Create Account</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: REGISTER ===================== -->
+<div class="page login-bg bg-pink" id="page-register" style="max-width:none; padding:0;">
+  <div class="login-container-wrap">
+    <div class="login-wrapper" style="min-height: 750px;">
+      <div class="login-left">
+        <div class="brand-showcase">
+          <div class="logo-area">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon-login"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path><path d="M12 5.5v5"></path><path d="M9.5 8h5"></path></svg>
+            <h1 class="brand-title-login">RaktSetu</h1>
+          </div>
+          <p class="brand-tagline-login">Join India's verified donor network and save lives.</p>
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="login-card" style="max-width: 500px; padding: 30px;">
+          <h2 class="welcome-text">Create Account</h2>
+          <p class="subtitle" style="margin-bottom: 20px;">Register as a verified blood donor.</p>
+
+          <form id="registerForm" class="login-form">
+            <div style="display:flex; gap:15px;">
+              <div class="input-group" style="flex:1;">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name" required>
+              </div>
+              <div class="input-group" style="flex:1;">
+                <label for="regMobile">Mobile Number</label>
+                <input type="text" id="regMobile" placeholder="10-digit mobile" required>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:15px;">
+              <div class="input-group" style="flex:1;">
+                <label for="regBloodGroup">Blood Group</label>
+                <select id="regBloodGroup" required style="width: 100%; padding: 14px 16px; border: 1px solid #F0E3D1; border-radius: 12px; font-size: 14px; font-family: inherit; background: #FAFAFA; transition: all 0.2s ease;">
+                  <option value="">Select</option>
+                  <option value="O-">O-</option>
+                  <option value="O+">O+</option>
+                  <option value="A-">A-</option>
+                  <option value="A+">A+</option>
+                  <option value="B-">B-</option>
+                  <option value="B+">B+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="AB+">AB+</option>
+                </select>
+              </div>
+              <div class="input-group" style="flex:1;">
+                <label for="regLocation">Location (City)</label>
+                <input type="text" id="regLocation" placeholder="e.g. Delhi" required>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:15px;">
+              <div class="input-group" style="flex:1;">
+                <label for="regAadhaar">Aadhaar Number</label>
+                <input type="text" id="regAadhaar" placeholder="12-digit Aadhaar" required>
+              </div>
+              <div class="input-group" style="flex:1;">
+                <label for="regLastDonation">Last Donation Date</label>
+                <input type="date" id="regLastDonation" style="width: 100%; padding: 14px 16px; border: 1px solid #F0E3D1; border-radius: 12px; font-size: 14px; font-family: inherit; background: #FAFAFA;">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" placeholder="Create a strong password" required>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btn-register">Register as Donor</button>
+            <div style="text-align: center; margin-top: 15px;">
+              <a href="#" id="linkToLogin" style="font-size: 14px; font-weight: 600; color: var(--red); text-decoration: none;">Already have an account? Login here</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: USER DASHBOARD ===================== -->
+<div class="page bg-gray-custom" id="page-user-dashboard" style="max-width:none; padding:0;">
+  <nav class="top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: var(--white); border-bottom: 1px solid #E5E7EB; margin-bottom: 40px;">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px; color: var(--red);"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path><path d="M12 5.5v5"></path><path d="M9.5 8h5"></path></svg>
+      <span class="brand-name" style="font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 800; color: var(--red);">RaktSetu</span>
+    </div>
+    <div class="nav-actions" style="display: flex; align-items: center; gap: 20px;">
+      <div class="profile" style="cursor:pointer; position:relative;" id="profileBtnDonor">
+        <div class="profile-pic" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700;">MS</div>
+        
+        <div id="profileDropdownDonor" style="display:none; position:absolute; top:50px; right:0; background:white; border:1px solid var(--border); border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:180px; z-index:100; flex-direction:column; overflow:hidden;">
+          <div style="padding:12px 15px; font-size:13px; font-weight:600; border-bottom:1px solid var(--border); color:var(--text-2); background:var(--bg);">Account Settings</div>
+          <button class="btn-my-profile" style="padding:12px 15px; text-align:left; background:none; border:none; width:100%; cursor:pointer; color:var(--text-1); font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;" onmouseover="this.style.background='var(--panel)'" onmouseout="this.style.background='none'">
+             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+             My Profile
+          </button>
+          <button id="logoutBtnDonor" style="padding:12px 15px; text-align:left; background:none; border:none; border-top:1px solid var(--border); width:100%; cursor:pointer; color:var(--red); font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;" onmouseover="this.style.background='var(--panel)'" onmouseout="this.style.background='none'">
+             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+             Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard-container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px 40px;">
+    <header class="welcome-header">
+      <div class="welcome-text">
+        <h1 id="greetingName">Hello, Donor!</h1>
+        <p>Your blood type is powerful. Thank you for being a lifesaver.</p>
+      </div>
+      <div class="availability-card">
+        <div class="av-info">
+          <h3>Emergency Availability</h3>
+          <p>Hospitals will only reach you if you're ready.</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="availabilityToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="status-text" id="statusText">Available</span>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left Column: Profile & Eligibility -->
+      <div class="left-col">
+        <div class="u-card profile-card">
+          <div class="blood-type-display">
+            <span class="bt-label">O-</span>
+          </div>
+          <div class="verification-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Aadhaar Verified Profile
+          </div>
+
+          <div class="eligibility-box eligible">
+            <div class="el-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="el-text">
+              <h4>Medically Eligible</h4>
+              <p>Passed automated health screening</p>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <div class="s-val">112</div>
+              <div class="s-lbl">Days since last donation</div>
+            </div>
+            <div class="stat">
+              <div class="s-val" style="color:var(--green);">4.9/5</div>
+              <div class="s-lbl">Reliability Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="u-card action-card">
+          <h3>Self-Screening</h3>
+          <p>Update your medical history to ensure automated matching remains accurate.</p>
+          <button class="btn btn-outline" style="width: 100%;" id="btnUpdateMedical">Update Medical History</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Donation History & Impact -->
+      <div class="right-col">
+        <!-- Personal Impact Card -->
+        <div class="u-card" style="background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%); border-color: #FECDD3; position: relative; overflow: hidden; margin-bottom: 24px;">
+          <svg style="position:absolute; right:-20px; top:-20px; width:120px; height:120px; color:#FDA4AF; opacity:0.3;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div style="position:relative; z-index:1;">
+            <h3 style="font-size:16px; font-weight:800; color:var(--red-dark); margin-bottom: 6px;">Your Impact</h3>
+            <p style="font-size:13px; color:#9F1239; margin-bottom: 16px;">Every drop counts. You are making a real difference.</p>
+            <div style="display:flex; gap:20px; align-items:center;">
+              <div>
+                <div style="font-size:32px; font-weight:900; font-family:'Nunito', sans-serif; color:var(--red); line-height:1;">3</div>
+                <div style="font-size:12px; font-weight:700; color:#BE123C; text-transform:uppercase;">Donations</div>
+              </div>
+              <div style="width:1px; height:40px; background:#FDA4AF;"></div>
+              <div>
+                <div style="font-size:32px; font-weight:900; font-family:'Nunito', sans-serif; color:var(--red); line-height:1;">9</div>
+                <div style="font-size:12px; font-weight:700; color:#BE123C; text-transform:uppercase;">Lives Saved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="u-card history-card">
+          <div class="card-header-user">
+            <h3>Donation History & Reputation</h3>
+            <span class="badge badge-gold">Top 5% Donor</span>
+          </div>
+          <p class="history-sub">Every donation builds your trust score.</p>
+          
+          <div class="timeline">
+            <div class="timeline-item-user">
+              <div class="t-dot green"></div>
+              <div class="t-content">
+                <div class="t-title">Emergency Donation — Safdarjung Hospital</div>
+                <div class="t-meta">10 March 2026 • Arrived within 25 mins</div>
+                <div class="t-reward">+50 Rep Points</div>
+                <button class="btn btn-sm btn-outline-red" style="margin-top:10px; font-size:11px;" onclick="alert('Downloading Certificate...')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Certificate
+                </button>
+              </div>
+            </div>
+            <div class="timeline-item-user">
+              <div class="t-dot gray"></div>
+              <div class="t-content">
+                <div class="t-title">Regular Drive — NGO Liveaben</div>
+                <div class="t-meta">15 Sept 2025 • Planned drive</div>
+                <div class="t-reward">+20 Rep Points</div>
+                <button class="btn btn-sm btn-outline-red" style="margin-top:10px; font-size:11px;" onclick="alert('Downloading Certificate...')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Certificate
+                </button>
+              </div>
+            </div>
+            <div class="timeline-item-user">
+              <div class="t-dot gray"></div>
+              <div class="t-content">
+                <div class="t-title">First Donation — AIIMS</div>
+                <div class="t-meta">12 Jan 2025 • Verified Aadhaar</div>
+                <div class="t-reward">+10 Rep Points</div>
+                <button class="btn btn-sm btn-outline-red" style="margin-top:10px; font-size:11px;" onclick="alert('Downloading Certificate...')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Certificate
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SOS Broadcast Overlay Simulator -->
+  <div class="sos-overlay" id="sosOverlay">
+    <div class="sos-modal">
+      <div class="sos-icon-pulse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h2>EMERGENCY: O- Needed Urgently!</h2>
+      <p class="sos-location"><strong>Safdarjung Hospital</strong> is 2.1 km away.</p>
+      <p class="sos-details">A patient is bleeding out. As a verified O- donor nearby, you are their best match.</p>
+      <div class="sos-actions">
+        <button class="btn btn-primary btn-large" id="confirmSosBtn">I am Available. Share ETA.</button>
+        <button class="btn btn-outline" id="declineSosBtn">Can't Make It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical History Modal -->
+  <div class="sos-overlay" id="medicalModal">
+    <div class="sos-modal" style="text-align: left; padding: 30px;">
+      <h2 style="font-size: 22px; margin-bottom: 8px;">Medical History Update</h2>
+      <p style="color: #6C6364; font-size:14px; margin-bottom: 24px;">Please confirm your current health status to ensure accurate matching.</p>
+      
+      <div style="margin-bottom: 16px;">
+        <label style="display:flex; align-items:flex-start; gap:12px; font-size:14px; font-weight:500; cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px; margin-top:2px; accent-color:var(--red);">
+          I have not had a fever or cold in the last 15 days.
+        </label>
+      </div>
+      <div style="margin-bottom: 16px;">
+        <label style="display:flex; align-items:flex-start; gap:12px; font-size:14px; font-weight:500; cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px; margin-top:2px; accent-color:var(--red);">
+          I have not gotten a tattoo or piercing in the last 6 months.
+        </label>
+      </div>
+      <div style="margin-bottom: 24px;">
+        <label style="display:flex; align-items:flex-start; gap:12px; font-size:14px; font-weight:500; cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px; margin-top:2px; accent-color:var(--red);">
+          I am not currently taking any antibiotics or restricted medication.
+        </label>
+      </div>
+      
+      <div class="sos-actions">
+        <button class="btn btn-primary" id="btnSaveMedical" style="width:100%; justify-content:center; padding:14px; font-size:15px;">Confirm & Update Status</button>
+        <button class="btn btn-outline" id="btnCancelMedical" style="width:100%; justify-content:center; margin-top:10px;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOP NAV ===================== -->
+<div class="topnav" id="mainTopNav" style="display:none;">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4C24 4 38 22 38 30C38 37.7 31.7 44 24 44C16.3 44 10 37.7 10 30C10 22 24 4 24 4Z" fill="#DC2626"/>
+      <path d="M19 26C19 26 16 12 8 10" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="8" cy="10" r="3" fill="#DC2626"/>
+      <path d="M17 22C17 22 19 19 23 19" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+    </svg>
+    <div class="brand-text"><span class="name">RaktSetu</span><span class="tagline">Blood Intelligence Portal</span></div>
+  </div>
+  <nav id="topNav">
+    <button class="nav-btn active" data-page="heatmap">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Live heatmap
+    </button>
+    <button class="nav-btn" data-page="inventory">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      Inventory
+    </button>
+    <button class="nav-btn" data-page="forecast">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      AI forecast
+    </button>
+    <button class="nav-btn" data-page="sos">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      SOS network
+    </button>
+    <button class="nav-btn" data-page="transfers">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+      Transfers
+    </button>
+    <button class="nav-btn" data-page="impact">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Impact Metrics
+    </button>
+    <button class="nav-btn" data-page="donors">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Donors
+    </button>
+  </nav>
+  <div class="topnav-right">
+    <div class="role-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Hospital Admin
+    </div>
+    <div class="bell-wrap" id="notificationBtn" style="cursor: pointer;" title="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="bell-badge" id="bellCount">3</span>
+    </div>
+    <div class="profile" style="cursor:pointer; position:relative;" id="profileBtn">
+      <div class="avatar">RA</div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      
+      <div id="profileDropdown" style="display:none; position:absolute; top:45px; right:0; background:white; border:1px solid var(--border); border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:180px; z-index:100; flex-direction:column; overflow:hidden;">
+        <div style="padding:12px 15px; font-size:13px; font-weight:600; border-bottom:1px solid var(--border); color:var(--text-2); background:var(--bg);">Account Settings</div>
+        <button class="btn-my-profile" style="padding:12px 15px; text-align:left; background:none; border:none; width:100%; cursor:pointer; color:var(--text-1); font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;" onmouseover="this.style.background='var(--panel)'" onmouseout="this.style.background='none'">
+           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+           My Profile
+        </button>
+        <button id="logoutBtnHospital" style="padding:12px 15px; text-align:left; background:none; border:none; border-top:1px solid var(--border); width:100%; cursor:pointer; color:var(--red); font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;" onmouseover="this.style.background='var(--panel)'" onmouseout="this.style.background='none'">
+           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+           Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: ADMIN DASHBOARD ===================== -->
+<div class="page bg-gray-custom" id="page-admin-dashboard" style="max-width:none; padding:0;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+    <div class="page-header">
+      <div class="page-title" style="font-family:'Nunito', sans-serif; font-size:28px; font-weight:800; color:var(--text);">System Analytics & Impact</div>
+      <div class="page-actions">
+        <button class="btn btn-outline" onclick="alert('Downloading report...')">Export Report</button>
+      </div>
+    </div>
+
+    <!-- Impact Graphic -->
+    <div class="u-card" style="background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); color: white; padding: 40px; border-radius: 24px; position: relative; overflow: hidden; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 40px;">
+      <svg style="position:absolute; right:10%; top:-10%; width:250px; height:250px; color:#FCA5A5; opacity:0.15;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div style="position:relative; z-index:1; flex: 1; min-width: 300px;">
+        <h2 style="font-family: 'Nunito', sans-serif; font-size: 36px; font-weight: 900; margin-bottom: 16px;">Global Impact</h2>
+        <p style="font-size: 16px; opacity: 0.9; line-height: 1.5; margin-bottom: 24px;">RaktSetu connects donors and hospitals in real-time, preventing blood expiry and saving lives during critical emergencies.</p>
+        <button class="btn" style="background:white; color:var(--red); font-weight:700; border-radius: 12px; padding: 12px 24px;" onclick="document.querySelector('.nav-btn[data-page=\'heatmap\']').click()">View Live Network</button>
+      </div>
+      <div style="position:relative; z-index:1; display:flex; gap:40px; text-align:center;">
+        <div>
+          <div style="font-size: 56px; font-family: 'Nunito', sans-serif; font-weight: 900; line-height:1; text-shadow: 0 4px 12px rgba(0,0,0,0.15);">1.2M</div>
+          <div style="font-size: 14px; font-weight: 700; opacity:0.8; text-transform:uppercase; letter-spacing: 1px; margin-top:8px;">Units Saved</div>
+        </div>
+        <div>
+          <div style="font-size: 56px; font-family: 'Nunito', sans-serif; font-weight: 900; line-height:1; text-shadow: 0 4px 12px rgba(0,0,0,0.15);">3.6M</div>
+          <div style="font-size: 14px; font-weight: 700; opacity:0.8; text-transform:uppercase; letter-spacing: 1px; margin-top:8px;">Lives Impacted</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Stats Grid -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="stat-meta">
+          <div class="stat-label">Verified Donors</div>
+          <div class="stat-value">1.5<span class="unit">Cr+</span></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+        <div class="stat-meta">
+          <div class="stat-label">Hospitals Onboarded</div>
+          <div class="stat-value">68,000+</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="stat-meta">
+          <div class="stat-label">Avg Match Time</div>
+          <div class="stat-value amber">11<span class="unit">min</span></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg></div>
+        <div class="stat-meta">
+          <div class="stat-label">Emergency Broadcasts</div>
+          <div class="stat-value">4,821</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: LIVE HEATMAP ===================== -->
+<div class="page" id="page-heatmap">
+  <div class="heatmap-layout">
+    <!-- filters -->
+    <div class="hm-filters">
+      <div class="filter-section">
+        <div class="filter-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>
+          Filter by blood type
+        </div>
+        <label class="radio-row"><input type="radio" name="bt" checked> All types</label>
+        <label class="radio-row"><input type="radio" name="bt"> O+</label>
+        <label class="radio-row"><input type="radio" name="bt"> O-</label>
+        <label class="radio-row"><input type="radio" name="bt"> A+</label>
+        <label class="radio-row"><input type="radio" name="bt"> A-</label>
+        <label class="radio-row"><input type="radio" name="bt"> B+</label>
+        <label class="radio-row"><input type="radio" name="bt"> B-</label>
+        <label class="radio-row"><input type="radio" name="bt"> AB+</label>
+        <label class="radio-row"><input type="radio" name="bt"> AB-</label>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Filter by urgency
+        </div>
+        <label class="radio-row"><input type="radio" name="urg" checked> All Urgencies</label>
+        <label class="radio-row urgent-critical"><input type="radio" name="urg"> Critical (&lt;3 days)</label>
+        <label class="radio-row urgent-low"><input type="radio" name="urg"> Low (3–6 days)</label>
+        <label class="radio-row urgent-safe"><input type="radio" name="urg"> Safe (7+ days)</label>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          City / District
+        </div>
+        <select class="sel" style="width:100%; margin-bottom:12px;">
+          <option>Delhi — All districts</option>
+        </select>
+        <label class="check-row"><input type="checkbox" checked> South Delhi</label>
+        <label class="check-row"><input type="checkbox" checked> Connaught Place / Karol Bagh</label>
+        <label class="check-row"><input type="checkbox" checked> Gurugram</label>
+      </div>
+      <div class="hm-summary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div><div class="hm-summary-num">7</div><div class="hm-summary-label">Critical zones</div></div>
+      </div>
+    </div>
+
+    <!-- map -->
+    <div class="hm-map-col">
+      <div class="hm-map-area" id="hmMap">
+      </div>
+    </div>
+    <!-- right panel -->
+    <div class="hm-right">
+      <div class="hm-tabs">
+        <button class="active" data-hmtab="overview">Overview</button>
+        <button data-hmtab="actions">Actions</button>
+      </div>
+
+      <div id="hmtab-overview">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-4); text-transform:uppercase; letter-spacing:.04em; margin-bottom:14px;">City stock — all types</div>
+        <div id="stockBars"></div>
+
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-4); text-transform:uppercase; letter-spacing:.04em; margin:22px 0 12px;">Auto-actions triggered</div>
+        <div class="auto-action-card live">
+          <div class="aac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg></div>
+          <div class="aac-body">
+            <div class="aac-title">SOS broadcast active <span class="live-tag">LIVE</span></div>
+            <div class="aac-sub">Safdarjung Hospital O- critical · 4 units, exp 1d</div>
+          </div>
+        </div>
+        <div class="auto-action-card green">
+          <div class="aac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="aac-body">
+            <div class="aac-title">847 donors pinged <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:15px;height:15px;color:var(--green);"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="aac-sub">12 confirmed</div>
+          </div>
+        </div>
+        <div class="auto-action-card blue">
+          <div class="aac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="aac-body">
+            <div class="aac-title">Transfer initiated <span class="eta-tag" id="transferEta">ETA 35 min</span></div>
+            <div class="aac-sub">Fortis → RML Hospital · 48 units B+</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hmtab-actions" style="display:none;">
+        <div class="empty-note">Pending actions queue: redistribute Max Healthcare B+ (3 units, expires &lt;1d), request transfer for Sion O+ low stock. Click any critical pin on the map to trigger a redistribution suggestion.</div>
+      </div>
+    </div>
+
+    <div class="hm-bottom-strip">
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg> <span class="num">52</span> hospitals connected</span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> <span class="num">18</span> NGOs active</span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0112 0v2"/></svg> <span class="num">4,821</span> verified donors online<span class="dot-live"></span></span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span class="num red">7</span> critical zones</span>
+      <span class="fi" style="margin-left:auto;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Auto-sync every 30 min</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: INVENTORY ===================== -->
+<div class="page" id="page-inventory">
+  <div class="page-header">
+    <div class="page-title">Live Inventory — Delhi Network</div>
+    <div class="page-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="invSearch" placeholder="Search hospital or blood type...">
+      </div>
+      <button class="btn btn-primary" id="addStockBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add stock
+      </button>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="stat-meta"><div class="stat-label">Total units</div><div class="stat-value">1,247 <span class="unit">units</span></div></div></div>
+    <div class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-meta"><div class="stat-label">Expiring in 48h</div><div class="stat-value red">23 <span class="unit">units</span></div></div></div>
+    <div class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="stat-meta"><div class="stat-label">Surplus zones</div><div class="stat-value amber">9</div></div></div>
+    <div class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div><div class="stat-meta"><div class="stat-label">Deficit zones</div><div class="stat-value red">7</div></div></div>
+  </div>
+
+  <div class="layout-2col">
+    <div class="card">
+      <table>
+        <thead><tr><th>Hospital</th><th>Blood type</th><th>Units</th><th>Collected</th><th>Expires in</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="invTableBody"></tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head"><h3>Expiry alerts</h3></div>
+        <div class="alert-item"><div class="alert-dot"></div><div class="alert-body"><div class="alert-top"><div class="alert-title">Max Healthcare — B+</div><div class="alert-when">Today</div></div><div class="alert-sub">3 units · Expires in &lt;1 day</div></div></div>
+        <div class="alert-item"><div class="alert-dot"></div><div class="alert-body"><div class="alert-top"><div class="alert-title">Safdarjung Hospital — O-</div><div class="alert-when">Tomorrow</div></div><div class="alert-sub">4 units · Expires in 1 day</div></div></div>
+        <div class="alert-item"><div class="alert-dot"></div><div class="alert-body"><div class="alert-top"><div class="alert-title">RML Hospital — O+</div><div class="alert-when">16 Jun</div></div><div class="alert-sub">8 units · Expires in 2 days</div></div></div>
+        <button class="view-all">View all alerts</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Auto-redistribution suggestions</h3></div>
+        <div class="suggest-item">
+          <div class="suggest-route">Fortis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> RML Hospital</div>
+          <div class="suggest-amt"><b>8 units</b><span class="bt">A+</span></div>
+        </div>
+        <div class="suggest-item">
+          <div class="suggest-route">AIIMS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Safdarjung Hospital</div>
+          <div class="suggest-amt"><b>4 units</b><span class="bt">O-</span></div>
+        </div>
+        <div class="suggest-item">
+          <div class="suggest-route">Apollo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Max Healthcare</div>
+          <div class="suggest-amt"><b>3 units</b><span class="bt">B+</span></div>
+        </div>
+        <button class="view-all">View all suggestions</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> 52 hospitals connected</span>
+    <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Auto-sync every 30 min</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE: AI FORECAST ===================== -->
+<div class="page" id="page-forecast">
+  <div class="page-header">
+    <div class="page-title">7-day Demand Forecast — Delhi</div>
+    <div class="forecast-controls">
+      <select class="sel">
+        <option>23 Jun – 30 Jun</option>
+        <option>30 Jun – 7 Jul</option>
+      </select>
+      <select class="sel" id="btSelect">
+        <option>A+</option><option>O+</option><option>O-</option><option>B+</option><option>AB+</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="forecast-layout">
+    <div>
+      <div class="card chart-wrap">
+        <div class="chart-legend">
+          <span><i class="ln pred"></i>Predicted demand</span>
+          <span><i class="ln stock"></i>Available stock</span>
+          <span><i class="ln thresh" style="border-top:2px dashed var(--text-4); background:none; height:0;"></i>Critical threshold — Day 4</span>
+        </div>
+        <svg id="forecastChart" viewBox="0 0 920 360" style="width:100%; height:auto;"></svg>
+        <div id="chartTooltip" style="position:fixed; display:none; background:#15171F; color:white; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:600; z-index:9999; pointer-events:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); transform: translate(-50%, -100%); margin-top:-10px; border:1px solid #2A2E39;"></div>
+        <div class="hint" style="text-align:right;">Shaded area represents 90% confidence interval</div>
+      </div>
+
+      <div style="font-weight:700; font-size:15px; margin:22px 0 4px;">Model inputs</div>
+      <div class="model-inputs">
+        <div class="mi-card">
+          <div class="mi-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <div class="mi-title">Historical consumption</div>
+          <div class="mi-sub">Based on 8 weeks of data</div>
+        </div>
+        <div class="mi-card">
+          <div class="mi-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div class="mi-title">Seasonal disease patterns</div>
+          <div class="mi-sub warn">(Dengue rising) Risk index: High</div>
+        </div>
+        <div class="mi-card">
+          <div class="mi-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <div class="mi-title">Festival calendar</div>
+          <div class="mi-sub">(Eid) Impact: Moderate</div>
+        </div>
+        <div class="mi-card">
+          <div class="mi-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5C2 10.79 3.5 12.54 5 14l7 7z"/></svg>
+          <div class="mi-title">Surgical schedules</div>
+          <div class="mi-sub">(142 planned) Impact: High</div>
+        </div>
+        <div class="mi-card">
+          <div class="mi-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="mi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <div class="mi-title">Local events</div>
+          <div class="mi-sub">(Marathon Sun) Impact: Low</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card-head" style="border:none; padding:0 0 14px;"><h3>AI predictions</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--text-4);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+
+      <div class="pred-card critical">
+        <div class="pred-top">
+          <svg class="pred-icon critical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div class="pred-text"><b>Zone 7, Pune — A+</b> critical in 4 days. Current stock expires in 6 days, 3 km away. Recommended: transfer 18 units from KEM</div>
+        </div>
+        <button class="btn btn-primary" id="initiateTransferBtn">Initiate transfer</button>
+      </div>
+
+      <div class="pred-card warn">
+        <div class="pred-top">
+          <svg class="pred-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div class="pred-text"><b>Connaught Place zone — O-</b> shortage predicted Day 5. Trigger NGO drive.</div>
+        </div>
+      </div>
+
+      <div class="pred-card info">
+        <div class="pred-top">
+          <svg class="pred-icon info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div class="pred-text"><b>South Delhi</b> — surplus AB+ 47 units — redistribute</div>
+        </div>
+      </div>
+
+      <div class="card confidence-card" style="margin-top:14px;">
+        <div class="conf-label">Confidence score <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;color:var(--text-4);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+        <div class="conf-num">94%</div>
+        <div class="conf-sub">Model confidence: Very High</div>
+        <div class="conf-bar"><div class="conf-bar-fill"></div></div>
+        <div class="conf-updated"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> <span id="forecastUpdated">Last updated: just now</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: SOS NETWORK ===================== -->
+<div class="page" id="page-sos">
+  <div class="page-header">
+    <div class="page-title">SOS network</div>
+  </div>
+  <div class="sos-tabs">
+    <button class="active" data-sostab="map">Live Map</button>
+    <button data-sostab="feed">Network Feed</button>
+    <button data-sostab="logs">Logs</button>
+  </div>
+  <div class="sos-topbar">
+    <div></div>
+    <div class="refresh-status">
+      <span class="on">Auto-refresh • On</span>
+      <span id="lastUpdated">Last updated: 10:24:30 AM</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+    </div>
+  </div>
+
+  <div class="sos-grid3">
+    <!-- MAP -->
+    <div class="map-card">
+      <div class="map-area" id="sosMap">
+        <svg class="map-svg" viewBox="0 0 700 680" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="680" fill="#E8EEF2"/>
+          <path class="map-water" d="M0,0 L120,0 L100,140 L60,300 L40,460 L80,600 L20,680 L0,680 Z"/>
+          <path class="map-land" d="M120,0 L700,0 L700,680 L20,680 L80,600 L40,460 L60,300 L100,140 Z"/>
+          <path class="map-road" d="M350,10 L330,200 L300,400 L260,600"/>
+          <path class="map-road" d="M120,260 L320,280 L500,260 L650,300"/>
+          <path class="map-road-minor" d="M200,80 L220,260 L240,440"/>
+          <text class="map-label" x="370" y="35">Connaught Place</text>
+          <text class="map-label" x="540" y="60">Vikhroli</text>
+          <text class="map-label" x="80" y="150">Santacruz East</text>
+          <text class="map-label" x="560" y="180">Ghatkopar</text>
+          <text class="map-label" x="60" y="270">Bandra West</text>
+          <text class="map-label" x="180" y="330">Dadar</text>
+          <text class="map-label" x="560" y="350">Chembur</text>
+          <text class="map-label" x="100" y="400">Worli</text>
+          <text class="map-label" x="230" y="430">Parel</text>
+        </svg>
+
+        <!-- rings centered on hospital -->
+        <div class="ring ring-3" id="sosRing3" style="width:170px; height:170px; top:300px; left:300px;"></div>
+        <div class="ring ring-7" id="sosRing7" style="width:340px; height:340px; top:300px; left:300px;"></div>
+        <div class="ring ring-15" id="sosRing15" style="width:560px; height:560px; top:300px; left:300px;"></div>
+        <div class="ring-tag r3" style="top:215px; left:300px;">3 km</div>
+        <div class="ring-tag r7" style="top:130px; left:300px;">7 km</div>
+        <div class="ring-tag r15" style="top:22px; left:300px;">15 km</div>
+
+        <!-- hospital pin -->
+        <div class="map-pin" style="top:300px; left:300px;">
+          <svg viewBox="0 0 24 24" fill="#DC2626" stroke="#fff" stroke-width="1"><path d="M12 0C7 0 3 4 3 9c0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"/><circle cx="12" cy="9" r="3.4" fill="#fff"/></svg>
+          <div class="map-pin-tooltip"><div class="t1">Safdarjung Hospital</div><div class="t2">O- needed · 4 units · ETA target 90 min</div></div>
+        </div>
+
+        <!-- scattered donor dots, randomly placed but seeded -->
+        <div id="sosDonorDots"></div>
+
+        <div class="map-legend">
+          <div class="lg-row"><i style="background:var(--green);"></i>Confirmed</div>
+          <div class="lg-row"><i style="background:var(--amber);"></i>Pinged</div>
+          <div class="lg-row"><i style="background:#9CA3AF;"></i>Unavailable</div>
+        </div>
+      </div>
+      <div class="map-footer-bar">
+        <div class="mfb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <div><div class="mfb-num" id="mfbPinged">847</div><div class="mfb-label">donors pinged</div></div>
+        </div>
+        <div class="mfb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <div><div class="mfb-num" id="mfbConfirmed">12</div><div class="mfb-label">confirmed</div></div>
+        </div>
+        <div class="mfb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <div><div class="mfb-num" id="mfbEnroute">3</div><div class="mfb-label">en route</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: active broadcast -->
+    <div>
+      <div class="sos-banner">
+        <div class="pulse-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="sos-banner-text">
+          <b>SOS — O- · Safdarjung Hospital • <span class="timer" id="sosTimer">2h 14m</span> active</b>
+          <div class="sub">Active SOS broadcast</div>
+        </div>
+      </div>
+
+      <div id="sosDonorList">
+        <div class="donor-card">
+          <div class="d-avatar">RS</div>
+          <div class="d-info"><div class="d-name">Rahul S.</div><div class="d-sub">O- · 2.1 km</div></div>
+          <div class="d-status-col"><span class="status-pill confirmed">Confirmed</span><div class="d-eta">ETA 18 min</div></div>
+        </div>
+        <div class="donor-card">
+          <div class="d-avatar">PM</div>
+          <div class="d-info"><div class="d-name">Priya M.</div><div class="d-sub">O- · 4.7 km</div></div>
+          <div class="d-status-col"><span class="status-pill enroute">En route</span><div class="d-eta">ETA 32 min</div></div>
+        </div>
+        <div class="donor-card">
+          <div class="d-avatar">AK</div>
+          <div class="d-info"><div class="d-name">Arjun K.</div><div class="d-sub">O- · 6.2 km</div></div>
+          <div class="d-status-col"><span class="status-pill pinged">Pinged</span><div class="d-eta">awaiting</div></div>
+        </div>
+        <div class="donor-card">
+          <div class="d-avatar icon-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="d-info"><div class="d-name">Family Blood Circle</div><div class="d-sub">4 warm contacts</div></div>
+          <div class="d-status-col"><span class="status-pill pinged">Pinged first</span><div class="d-eta">awaiting</div></div>
+        </div>
+      </div>
+
+      <div style="font-weight:700; font-size:13.5px; margin:18px 0 8px;">Channels</div>
+      <div class="channels-row">
+        <div class="channel-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.5 8.5 0 003.7 16.4L2 22l5.7-1.7a8.5 8.5 0 0012-12V8.3l-2.1-2z"/></svg>WhatsApp<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="channel-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>SMS<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="channel-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>App push<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <button class="escalate-btn" id="escalateBtn">
+        Escalate radius to 15 km
+        <span class="sub" id="escalateSub">Will include 312 more donors</span>
+      </button>
+    </div>
+
+    <!-- RIGHT: timeline + response rate -->
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-head"><h3>Response timeline</h3></div>
+        <div id="timelineList">
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap"><div class="timeline-dot red"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body"><div class="timeline-time">10:24 AM</div><div class="timeline-text">SOS broadcast initiated, 847 donors pinged</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap"><div class="timeline-dot green"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body"><div class="timeline-time">10:31 AM</div><div class="timeline-text">1st donor confirmed (Rahul S.)</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap"><div class="timeline-dot amber"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body"><div class="timeline-time">10:38 AM</div><div class="timeline-text">Family circle activated, 4 contacts pinged</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap"><div class="timeline-dot green"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body"><div class="timeline-time">10:52 AM</div><div class="timeline-text">12 confirmations reached</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap"><div class="timeline-dot blue"></div></div>
+            <div class="timeline-body"><div class="timeline-time">11:08 AM</div><div class="timeline-text">3 donors en route</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-head"><h3>Live response rate</h3></div>
+        <div class="response-rate-wrap">
+          <div class="donut">
+            <svg width="88" height="88" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="38" fill="none" stroke="#F1F2F4" stroke-width="9"/>
+              <circle id="donutCircle" cx="44" cy="44" r="38" fill="none" stroke="#DC2626" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="204.8"/>
+            </svg>
+            <div class="donut-label"><div class="donut-pct" id="donutPct">14.2%</div><div class="donut-frac" id="donutFrac">(12 of 847)</div></div>
+          </div>
+          <div class="rr-stats">
+            <div class="rr-row"><span class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Avg response</span><span class="v">7 min</span></div>
+            <div class="rr-row"><span class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>Acceptance rate</span><span class="v" id="acceptRate">1.4%</span></div>
+            <div class="rr-row"><span class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Verified donors</span><span class="v">100%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="bars-wrap">
+          <div class="bars-title">Responses by radius</div>
+          <div class="bars">
+            <div class="bar-col"><div class="bar-num" id="barNum3">78</div><div class="bar-fill r3" id="bar3" style="height:36%;"></div><div class="bar-x">3km</div></div>
+            <div class="bar-col"><div class="bar-num" id="barNum7">156</div><div class="bar-fill r7" id="bar7" style="height:64%;"></div><div class="bar-x">7km</div></div>
+            <div class="bar-col"><div class="bar-num" id="barNum15">234</div><div class="bar-fill r15" id="bar15" style="height:96%;"></div><div class="bar-x">15km</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE: TRANSFERS ===================== -->
+<div class="page" id="page-transfers">
+  <div class="page-header"><div class="page-title">Transfers</div></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Route</th><th>Blood type</th><th>Units</th><th>Initiated</th><th>ETA</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="tr-hover"><td class="hosp-name">Fortis → RML Hospital</td><td class="bt-chip">B+</td><td>48</td><td>10:52 AM</td><td id="transferEta2">35 min</td><td><span class="status-chip low">In transit</span></td></tr>
+        <tr class="tr-hover"><td class="hosp-name">AIIMS → Safdarjung Hospital</td><td class="bt-chip">O-</td><td>4</td><td>10:31 AM</td><td>12 min</td><td><span class="status-chip safe">Delivered</span></td></tr>
+        <tr class="tr-hover"><td class="hosp-name">Apollo → Max Healthcare</td><td class="bt-chip">B+</td><td>3</td><td>Yesterday</td><td>—</td><td><span class="status-chip safe">Delivered</span></td></tr>
+        <tr class="tr-hover"><td class="hosp-name">South Delhi Bank → AIIMS</td><td class="bt-chip">AB+</td><td>18</td><td>Just now</td><td>42 min</td><td><span class="status-chip critical">Pending pickup</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint">Transfers are auto-suggested by the inventory engine when a deficit zone is detected within 15km of a surplus zone, and can be initiated with one click from Inventory or AI Forecast.</div>
+</div>
+
+<!-- ===================== PAGE: DONORS ===================== -->
+
+<!-- ===================== PAGE: IMPACT ===================== -->
+<div class="page" id="page-impact">
+  <div class="page-header">
+    <div class="page-title">Platform Impact & Lives Saved</div>
+  </div>
+
+  <div class="stat-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
+    <div class="stat-card" style="padding:40px; background:linear-gradient(135deg, var(--red-50), white); border:1px solid #FBD5D5;">
+      <div class="stat-label" style="font-size:16px; margin-bottom:12px;">Units of Blood Saved from Wastage</div>
+      <div class="stat-value red" style="font-size:48px;" id="impactBloodSaved">0</div>
+      <div style="color:var(--text-3); font-size:14px; margin-top:8px;">Since Platform Launch</div>
+    </div>
+    <div class="stat-card" style="padding:40px; background:linear-gradient(135deg, #EFF6FF, white); border:1px solid #BFDBFE;">
+      <div class="stat-label" style="font-size:16px; margin-bottom:12px;">Total Lives Impacted</div>
+      <div class="stat-value blue" style="font-size:48px; color:#2563EB;" id="impactLivesSaved">0</div>
+      <div style="color:var(--text-3); font-size:14px; margin-top:8px;">Verified via Hospital Reports</div>
+    </div>
+  </div>
+
+  <div class="card chart-wrap">
+    <div class="chart-legend" style="margin-bottom:20px;">
+      <span><i class="ln pred"></i>Blood Units Saved Over Time</span>
+    </div>
+    <svg id="impactChart" viewBox="0 0 920 360" style="width:100%; height:auto;"></svg>
+    <div id="impactTooltip" style="position:fixed; display:none; background:#15171F; color:white; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:600; z-index:9999; pointer-events:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); transform: translate(-50%, -100%); margin-top:-10px; border:1px solid #2A2E39;"></div>
+  </div>
+</div>
+
+<div class="page" id="page-donors">
+  <div class="page-header">
+    <div class="page-title">Donor registry</div>
+    <div class="page-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="donorSearch" placeholder="Search by name, blood type, or area...">
+      </div>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-meta"><div class="stat-label">Available now</div><div class="stat-value green">847</div></div></div>
+    <div class="stat-card"><div class="stat-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="stat-meta"><div class="stat-label">Eligible today</div><div class="stat-value">3,940</div></div></div>
+    <div class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-meta"><div class="stat-label">In cooldown</div><div class="stat-value amber">612</div></div></div>
+    <div class="stat-card"><div class="stat-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div><div class="stat-meta"><div class="stat-label">Avg reliability</div><div class="stat-value">4.6 / 5</div></div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Donor</th><th>Type</th><th>Last donation</th><th>Eligibility</th><th>Distance</th><th>Reliability</th><th>Status</th></tr></thead>
+      <tbody id="donorTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/app.js"></script>
+</body>
+</html>
