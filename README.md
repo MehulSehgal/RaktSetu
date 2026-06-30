@@ -1,8 +1,6 @@
 # 🩸 RaktSetu — Blood Intelligence Portal
 
-> **RaktSetu** (राक्त + सेतु, "blood bridge") is a front-end prototype for a real-time blood bank intelligence platform. It connects hospitals, blood banks, and donors through a single dashboard for inventory tracking, demand forecasting, and emergency response.
-
-This is a **static HTML/CSS/JS prototype** — no backend, no build step. Open it in a browser and it works.
+> **RaktSetu** (राक्त + सेतु, "blood bridge") is a prototype for a real-time blood bank intelligence platform. It connects hospitals, blood banks, and donors through a single dashboard for inventory tracking, demand forecasting, and emergency response.
 
 ## ✨ Features
 
